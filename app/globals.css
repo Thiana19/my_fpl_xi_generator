@@ -1,0 +1,357 @@
+:root {
+  --pitch-dark: #0b1a13;
+  --pitch-mid: #123522;
+  --pitch-line: rgba(245, 247, 240, 0.1);
+  --paper: #f5f7f0;
+  --turf: #4cd07d;
+  --turf-dim: #2e7a4e;
+  --gold: #f2b84b;
+  --coral: #e8615d;
+  --sky: #5fb4e0;
+  --ink: #e9efe7;
+  --ink-dim: #9db0a2;
+  --card: #10241a;
+  --card-line: rgba(245, 247, 240, 0.08);
+  --danger: #e8615d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at top, #123522 0%, #0b1a13 55%, #08130e 100%);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  min-height: 100vh;
+  padding: 28px 16px 60px;
+}
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* header */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--turf-dim);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.masthead h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px;
+  letter-spacing: 1.5px;
+  margin: 0;
+  line-height: 0.9;
+  color: var(--paper);
+}
+.masthead h1 span {
+  color: var(--turf);
+}
+.masthead .sub {
+  color: var(--ink-dim);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.gw-pill {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  color: var(--turf);
+  padding: 7px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* controls */
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+select,
+button {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--card-line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+button.primary {
+  background: var(--turf);
+  color: #062012;
+  border-color: var(--turf);
+}
+button.primary:hover {
+  background: #5ee092;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.strategy-label {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+/* status */
+#status {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#status.error {
+  border-color: var(--danger);
+  color: var(--coral);
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--turf-dim);
+  border-top-color: var(--turf);
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* budget bar */
+.budget-row {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.budget-card {
+  flex: 1;
+  min-width: 160px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.budget-card .label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.budget-card .value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--paper);
+  margin-top: 2px;
+}
+.budget-card .value.good {
+  color: var(--turf);
+}
+.bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--turf);
+}
+
+/* pitch */
+.pitch {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--pitch-mid) 0px,
+    var(--pitch-mid) 54px,
+    var(--pitch-dark) 54px,
+    var(--pitch-dark) 108px
+  );
+  border: 2px solid var(--pitch-line);
+  border-radius: 16px;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.pitch-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.chip {
+  background: rgba(8, 19, 14, 0.88);
+  border: 1px solid rgba(245, 247, 240, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  width: 92px;
+  position: relative;
+  backdrop-filter: blur(2px);
+}
+.chip .pos-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+}
+.chip .name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.15;
+}
+.chip .team {
+  font-size: 10px;
+  color: var(--ink-dim);
+  margin-top: 2px;
+}
+.chip .armband {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #2b1900;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--pitch-dark);
+}
+.chip .fdr {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.fdr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-gkp {
+  background: var(--sky);
+}
+.dot-def {
+  background: var(--turf);
+}
+.dot-mid {
+  background: var(--gold);
+}
+.dot-fwd {
+  background: var(--coral);
+}
+
+/* bench */
+.bench-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  margin: 4px 0 10px 4px;
+}
+.bench-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.bench-row .chip {
+  opacity: 0.75;
+}
+
+/* explainer */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.panel h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.6px;
+  font-size: 20px;
+  color: var(--paper);
+  margin: 0 0 10px;
+}
+.panel p {
+  font-size: 13px;
+  color: var(--ink-dim);
+  line-height: 1.55;
+  margin: 0 0 8px;
+}
+.panel p:last-child {
+  margin-bottom: 0;
+}
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-dim);
+  margin-top: 30px;
+}
+a {
+  color: var(--turf);
+}
+
+@media (max-width: 520px) {
+  .masthead h1 {
+    font-size: 32px;
+  }
+  .chip {
+    width: 82px;
+  }
+}
